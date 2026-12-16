@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Forger's Vault — Spot the Forgery</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span class="loupe-ring"></span><span class="loupe-handle"></span></div>
+    <div>
+      <h1>The Forger's Vault</h1>
+      <p class="tagline">Spot the forgery · 12 galleries · 150 forgeries · 4 forgers at large</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-how" class="btn ghost" type="button">Case file</button>
+    <button id="btn-sound" class="btn ghost" type="button" aria-pressed="true">Sound: on</button>
+  </div>
+</header>
+
+<section class="hud" aria-label="Investigation status">
+  <div class="stat"><span class="stat-label">Gallery</span><strong id="stat-level">1 · Dawn Harbor</strong></div>
+  <div class="stat"><span class="stat-label">Forgeries found</span><strong id="stat-found">0 / 8</strong></div>
+  <div class="stat"><span class="stat-label">Still hidden</span><strong id="stat-left">8</strong></div>
+  <div class="stat"><span class="stat-label">Score</span><strong id="stat-score">0</strong></div>
+  <div class="stat"><span class="stat-label">Combo</span><strong id="stat-combo">×1</strong></div>
+  <div class="stat"><span class="stat-label">Clock</span><strong id="stat-time">0:00</strong></div>
+  <div class="stat"><span class="stat-label">Par</span><strong id="stat-par">2:00</strong></div>
+  <div class="stat"><span class="stat-label">False accusations</span><strong id="stat-mistakes">0</strong></div>
+</section>
+
+<div class="forger-bar" id="forger-bar" aria-label="Suspected forger">
+  <span class="forger-label">Suspected forger</span>
+  <strong id="forger-name">—</strong>
+  <span id="forger-style" class="forger-style"></span>
+  <span class="tier-badge" id="tier-badge">Apprentice tier</span>
+</div>
+
+<main id="stage" tabindex="0" aria-label="Painting comparison stage. Use arrow keys to move the loupe, Enter to accuse a forgery.">
+  <figure class="panel">
+    <figcaption>ORIGINAL <span class="panel-note">authenticated</span></figcaption>
+    <div class="canvas-wrap">
+      <canvas id="canvas-left" width="800" height="600"></canvas>
+      <div class="loupe" id="loupe-left" hidden><canvas width="220" height="220"></canvas></div>
+    </div>
+  </figure>
+  <figure class="panel">
+    <figcaption>SUSPECT COPY <span class="panel-note">under investigation</span></figcaption>
+    <div class="canvas-wrap">
+      <canvas id="canvas-right" width="800" height="600"></canvas>
+      <div class="loupe" id="loupe-right" hidden><canvas width="220" height="220"></canvas></div>
+    </div>
+  </figure>
+</main>
+
+<section class="controls" aria-label="Controls">
+  <button id="btn-hint" class="btn" type="button">Consult the expert (<span id="hint-count">3</span>)</button>
+  <button id="btn-blink" class="btn" type="button">Blink compare (hold Space)</button>
+  <button id="btn-loupe" class="btn" type="button" aria-pressed="true">Loupe: on</button>
+  <button id="btn-pause" class="btn" type="button">Pause</button>
+  <button id="btn-restart" class="btn" type="button">Restart gallery</button>
+  <button id="btn-galleries" class="btn" type="button">All 12 galleries</button>
+</section>
+
+<p class="hint-line" id="hint-line">Move the loupe over either painting — both lenses stay in sync. Click (or press Enter) to accuse a forgery. Hold Space to blink the suspect copy against the original.</p>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="overlay-card" role="dialog" aria-labelledby="overlay-title">
+    <h2 id="overlay-title">The Forger's Vault</h2>
+    <p id="overlay-stars" class="stars" aria-hidden="true"></p>
+    <div id="overlay-body"></div>
+    <div class="overlay-actions">
+      <button id="btn-primary" class="btn primary" type="button">Open Gallery 1</button>
+      <button id="btn-secondary" class="btn" type="button" hidden>Choose a gallery</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>12 galleries · 150 forgeries · 4 forgers · 4 difficulty tiers</span>
+  <span id="foot-best"></span>
+</footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
